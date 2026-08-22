@@ -69,7 +69,7 @@ class User(db.Model):
             password: Contraseña en texto plano
         """
         from werkzeug.security import generate_password_hash
-        self.password_hash = generate_password_hash(password)
+        self.password_hash = generate_password_hash(password, method='pbkdf2:sha256')
     
     def check_password(self, password):
         """
@@ -103,7 +103,7 @@ class User(db.Model):
         self.intentos_fallidos += 1
         
         if self.intentos_fallidos >= 5:
-            self.bloqueado_hasta = datetime.utcnow() + timedelta(minutes=1)
+            self.bloqueado_hasta = datetime.utcnow() + timedelta(minutes=30)
     
     def reset_failed_attempts(self):
         """Resetear intentos fallidos después de login exitoso"""
